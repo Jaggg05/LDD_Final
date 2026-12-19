@@ -45,16 +45,56 @@ Khi toàn bộ bộ kiểm thử đạt, script in `ALL CURRENT TESTS PASSED` v�
 
 ## Kết quả kiểm thử
 
-| Nội dung | Kết quả của lần chạy `run-GkE25w` |
+Kết quả thực nghiệm chính thức được ghi nhận trong lần chạy
+`run-gvL6vy` trên QEMU ARM64 với 4 CPU ảo.
+
+| Nội dung | Kết quả |
 |---|---|
-| Stress test | Gửi và nhận đủ 3.014.734 bản ghi trong 61,324 giây |
-| Tính toàn vẹn dữ liệu | 0 bản ghi mất, 0 bản ghi trùng, 0 lỗi dữ liệu |
-| Thông lượng | 3,00 MiB/s |
-| Kiểm thử đối chứng | Với `sbpipe_bad`, T13 phát hiện thao tác đọc hết thời gian chờ sau 4,204 giây và trả mã `42` đúng dự kiến |
-| Kiểm tra log kernel | Script báo `[PASS] Kernel log check` |
+| Functional tests (T01–T12) | 12/12 PASS |
+| Blocking and signal tests (T13–T17) | 5/5 PASS |
+| Module removal protection (T18) | PASS |
+| Stress test | PASS |
+| Resource cleanup | PASS |
+| Negative test | PASS |
+| Kernel log check | PASS |
+| Exit code | 0 |
 
-Log gốc của lần chạy được lưu trong repository:
+### Stress test
 
-- [Kết quả kiểm thử](docs/run-GkE25w/test_results.log)
-- [Log kernel trước khi chạy](docs/run-GkE25w/dmesg_before.log)
-- [Log kernel sau khi chạy](docs/run-GkE25w/dmesg.log)
+| Thông số | Giá trị |
+|---|---:|
+| Writer threads | 4 |
+| Reader threads | 4 |
+| Record size | 64 bytes |
+| Elapsed time | 61.285 s |
+| Total sent | 3,041,056 |
+| Total received | 3,041,056 |
+| Total bytes | 194,627,584 |
+| Missing records | 0 |
+| Duplicate records | 0 |
+| Data errors | 0 |
+| Throughput | 3.03 MiB/s |
+
+### Negative test
+
+Module sbpipe_bad.ko cố ý giữ mutex trong khi chờ dữ liệu,
+khiến tiến trình ghi không thể lấy mutex để ghi dữ liệu.
+
+Test T13 phát hiện lỗi sau 4.075 giây với errno=110
+(ETIMEDOUT) và trả về mã 42 đúng dự kiến.
+
+Script xác nhận khả năng phát hiện lỗi đồng bộ và gỡ
+module đối chứng sau khi kiểm thử.
+
+### Log thực nghiệm
+
+- [Test results](docs/run-gvL6vy/test_results.log)
+- [Kernel log before testing](docs/run-gvL6vy/dmesg_before.log)
+- [Kernel log after testing](docs/run-gvL6vy/dmesg.log)
+
+### Kết luận
+
+Toàn bộ 18 test case trên driver chính đều đạt.
+Stress test không ghi nhận bản ghi bị mất, trùng lặp
+hoặc sai dữ liệu. Bộ kiểm thử phát hiện thành công
+lỗi đồng bộ được cố ý tạo ra trên driver đối chứng.

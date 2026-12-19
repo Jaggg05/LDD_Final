@@ -1,0 +1,133 @@
+========================================
+       LDD FINAL PROJECT - SBPIPE
+       AUTOMATIC TEST SUITE
+========================================
+
+STEP 1 - SYSTEM INFORMATION
+Thu Jan  1 00:00:26 UTC 1970
+Linux sbpipe 5.15.163-sbpipe #2 SMP Sat Dec 19 16:25:57 +07 2026 aarch64 aarch64 aarch64 GNU/Linux
+CPU cores: 4
+Architecture: aarch64
+Kernel: 5.15.163-sbpipe
+
+STEP 2 - CHECK FILES
+
+STEP 3 - LOAD MODULE
+sbpipe                 16384  0
+crw------- 1 root root 253, 0 Jan  1 00:00 /dev/sbpipe0
+crw------- 1 root root 253, 1 Jan  1 00:00 /dev/sbpipe1
+Capacity: 4096
+[PASS] Module loaded
+
+STEP 4 - FUNCTIONAL TESTS
+====================================
+       LDD FINAL PROJECT - SBPIPE
+       FUNCTIONAL TEST SUITE
+====================================
+[PASS] T01 FIFO ordering
+[PASS] T02 Independent devices
+read=-1 errno=11
+[PASS] T03 Nonblocking read
+filled=4096 write=-1 errno=11
+[PASS] T04 Nonblocking write
+[PASS] T05 Ring buffer wrap-around
+initial=3996 partial=100
+[PASS] T06 Partial write
+atomic write=-1 errno=11 remaining=4064
+[PASS] T07 Atomic write 64 bytes
+lseek=-1 errno=29
+[PASS] T08 Non-seekable device
+write_errno=14 read_errno=14
+[PASS] T09 EFAULT protection
+empty poll=0x4
+partial poll=0x5
+full poll=0x1
+[PASS] T10 Poll readiness
+[PASS] T11 Zero-length I/O
+EOF read=0
+[PASS] T12 EOF without writers
+====================================
+TOTAL  : 12
+PASSED : 12
+FAILED : 0
+====================================
+[PASS] Functional tests
+
+STEP 4B - BLOCKING AND SIGNAL TESTS
+================================
+ SBPIPE BLOCKING AND SIGNAL TEST
+================================
+read=5 errno=0 time=2.005 s
+[PASS] T13 Blocking Read
+write=5 time=2.006 s
+[PASS] T14 Blocking Write
+read=-1 errno=4 signal=1
+[PASS] T15 Signal Read
+write=-1 errno=4 signal=1
+[PASS] T16 Signal Write
+EOF read=0 time=2.006 s
+[PASS] T17 EOF Wakeup
+================================
+TOTAL  : 5
+PASSED : 5
+FAILED : 0
+================================
+[PASS] Blocking and signal tests
+
+STEP 5 - STRESS TEST
+====================================
+       SBPIPE STRESS TEST
+====================================
+Writers     : 4
+Readers     : 4
+Duration    : 61 seconds
+Record size : 64 bytes
+Running stress test...
+
+========== RESULTS ==========
+Writer 0 sent     : 773686
+Reader 0 received : 775799
+Writer 1 sent     : 760915
+Reader 1 received : 768592
+Writer 2 sent     : 749918
+Reader 2 received : 719981
+Writer 3 sent     : 756537
+Reader 3 received : 776684
+-----------------------------
+Elapsed time     : 61.285 s
+Total sent       : 3041056
+Total received   : 3041056
+Total bytes      : 194627584
+Missing records  : 0
+Duplicate records: 0
+Data errors      : 0
+Throughput       : 3.03 MiB/s
+STRESS TEST: PASS
+[PASS] Stress test
+
+
+STEP 5B - MODULE IN USE TEST
+rmmod: ERROR: Module sbpipe is in use
+[PASS] T18 Module removal protection
+
+STEP 6 - UNLOAD MODULE
+[PASS] Resource cleanup
+
+STEP 6B - NEGATIVE TEST
+Faulty driver loaded
+Testing mutex held while waiting
+================================
+ SBPIPE BLOCKING AND SIGNAL TEST
+================================
+read=-1 errno=110 time=4.075 s
+[FAIL] T13 Reader timed out
+Negative test exit code: 42
+[PASS] Synchronization bug detected
+[PASS] Faulty driver unloaded
+
+STEP 7 - CHECK KERNEL LOG
+[PASS] Kernel log check
+
+========================================
+       ALL CURRENT TESTS PASSED
+========================================

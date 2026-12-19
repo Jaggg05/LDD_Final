@@ -116,6 +116,33 @@ echo "Results directory: $OUT"
     fi
 
     echo
+    echo
+    echo "STEP 5B - MODULE IN USE TEST"
+
+    (
+        set -e
+
+        exec 3</dev/sbpipe0
+
+        if msg=$(LC_ALL=C rmmod sbpipe 3<&- 2>&1); then
+            echo "[FAIL] T18 Module removed while in use"
+            exit 1
+        fi
+
+        echo "$msg"
+
+        if ! grep -qi "in use" <<< "$msg" ||
+           [ ! -d /sys/module/sbpipe ]; then
+            echo "[FAIL] T18 Unexpected unload error"
+            exit 1
+        fi
+
+        exec 3<&-
+
+        echo "[PASS] T18 Module removal protection"
+    )
+
+    echo
     echo "STEP 6 - UNLOAD MODULE"
 
     rmmod sbpipe

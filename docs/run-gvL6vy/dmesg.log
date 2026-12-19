@@ -1,0 +1,125 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[    0.000000] Linux version 5.15.163-sbpipe (giang212005@LAPTOP-4T6D97CJ) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP Sat Dec 19 16:25:57 +07 2026
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 29 pages/cpu s78144 r8192 d32448 u118784
+[    0.000000] pcpu-alloc: s78144 r8192 d32448 u118784 alloc=29*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 258048
+[    0.000000] Kernel command line: root=/dev/vda rw rootwait console=ttyAMA0,115200 init=/sbin/init
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 1006356K/1048576K available (4224K kernel code, 4172K rwdata, 1408K rodata, 960K init, 11784K bss, 42220K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] trace event string verifier disabled
+[    0.000000] Running RCU self tests
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU lockdep checking is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] GICv3: Distributor has no Range Selector support
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: 16 PPIs implemented
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000080a0000
+[    0.000000] ITS [mem 0x08080000-0x0809ffff]
+[    0.000000] ITS@0x0000000008080000: allocated 8192 Devices @41ca0000 (indirect, esz 8, psz 64K, shr 1)
+[    0.000000] ITS@0x0000000008080000: allocated 8192 Interrupt Collections @41cb0000 (flat, esz 8, psz 64K, shr 1)
+[    0.000000] GICv3: using LPI property table @0x0000000041cc0000
+[    0.000000] GICv3: CPU0: using allocated LPI pending table @0x0000000041cd0000
+[    0.000000] arch_timer: cp15 timer(s) running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000096] sched_clock: 56 bits at 62MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.022380] Console: colour dummy device 80x25
+[    0.023577] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.023720] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.023793] ... MAX_LOCK_DEPTH:          48
+[    0.023865] ... MAX_LOCKDEP_KEYS:        8192
+[    0.023932] ... CLASSHASH_SIZE:          4096
+[    0.023996] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.024058] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.024124] ... CHAINHASH_SIZE:          32768
+[    0.024190]  memory used by lock dependency info: 6365 kB
+[    0.024253]  memory used for stack traces: 4224 kB
+[    0.024320]  per task-struct memory footprint: 1920 bytes
+[    0.027269] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.027663] pid_max: default: 32768 minimum: 301
+[    0.033983] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.034116] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.081367] /cpus/cpu-map: empty cluster
+[    0.103783] rcu: Hierarchical SRCU implementation.
+[    0.111270] Platform MSI: its@8080000 domain created
+[    0.115896] smp: Bringing up secondary CPUs ...
+[    0.124573] Detected PIPT I-cache on CPU1
+[    0.126249] GICv3: CPU1: found redistributor 1 region 0:0x00000000080c0000
+[    0.126698] GICv3: CPU1: using allocated LPI pending table @0x0000000041ce0000
+[    0.127847] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+[    0.139632] Detected PIPT I-cache on CPU2
+[    0.139816] GICv3: CPU2: found redistributor 2 region 0:0x00000000080e0000
+[    0.140410] GICv3: CPU2: using allocated LPI pending table @0x0000000041cf0000
+[    0.142226] CPU2: Booted secondary processor 0x0000000002 [0x410fd083]
+[    0.148615] Detected PIPT I-cache on CPU3
+[    0.148796] GICv3: CPU3: found redistributor 3 region 0:0x0000000008100000
+[    0.149382] GICv3: CPU3: using allocated LPI pending table @0x0000000041d00000
+[    0.151372] CPU3: Booted secondary processor 0x0000000003 [0x410fd083]
+[    0.153419] smp: Brought up 1 node, 4 CPUs
+[    0.153784] SMP: Total of 4 processors activated.
+[    0.154002] CPU features: detected: 32-bit EL0 Support
+[    0.154109] CPU features: detected: CRC32 instructions
+[    0.158764] CPU: All CPU(s) started at EL1
+[    0.159710] alternatives: patching kernel code
+[    0.197997] devtmpfs: initialized
+[    0.244716] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.245315] futex hash table entries: 1024 (order: 5, 131072 bytes, linear)
+[    0.256387] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.272966] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.273766] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.274187] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.283006] ASID allocator initialised with 65536 entries
+[    0.283121] Serial: AMBA PL011 UART driver
+[    0.384993] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 47, base_baud = 0) is a PL011 rev1
+[    0.708202] printk: console [ttyAMA0] enabled
+[    0.800716] clocksource: Switched to clocksource arch_sys_counter
+[    1.086512] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.106772] workingset: timestamp_bits=62 max_order=18 bucket_order=0
+[    1.212989] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    1.236588] virtio_blk virtio0: [vda] 8388608 512-byte logical blocks (4.29 GB/4.00 GiB)
+[    1.290622] clk: Disabling unused clocks
+[    1.426115] EXT4-fs (vda): mounted filesystem with ordered data mode. Opts: (null). Quota mode: disabled.
+[    1.432764] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    1.445147] devtmpfs: mounted
+[    1.492839] Freeing unused kernel memory: 960K
+[    1.506671] Run /sbin/init as init process
+[    1.509423]   with arguments:
+[    1.509568]     /sbin/init
+[    1.509632]   with environment:
+[    1.509691]     HOME=/
+[    1.509734]     TERM=linux
+[   21.350038] random: crng init done
+[   27.848062] sbpipe: loading out-of-tree module taints kernel.
+[   27.871632] sbpipe: registered major=253, devices=2, capacity=4096
+[  101.219540] sbpipe: unregistered
+[  102.402479] sbpipe: registered major=253, devices=2, capacity=4096
+[  107.632968] sbpipe: unregistered
