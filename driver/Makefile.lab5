@@ -1,0 +1,37 @@
+# Lab 5 - Bai 5.3: hai bo dem doc lap
+#
+#   Trong Ubuntu (WSL):        make          -> build simplebuf.ko
+#                              make clean
+#   Trong may ao QEMU (SSH):   make load     -> nap module, cap quyen cho /dev/simplebuf0 /dev/simplebuf1
+#                              make test     -> chay test_simplebuf.sh
+#                              make unload   -> go module
+
+ifneq ($(KERNELRELEASE),)
+obj-m := simplebuf.o
+else
+KDIR ?= $(HOME)/linux-5.15.163
+KERNEL_ARGS ?= CC=gcc-14 HOSTCC=gcc-14
+
+.PHONY: all clean load test unload
+
+all:
+	$(MAKE) -C $(KDIR) M=$(CURDIR) $(KERNEL_ARGS) modules
+
+clean:
+	$(MAKE) -C $(KDIR) M=$(CURDIR) clean
+
+# ----- Cac target duoi day chay trong may ao QEMU -----
+# Node do devtmpfs tu tao (root:root 600) nen can doi chu so huu va quyen
+load:
+	sudo insmod ./simplebuf.ko
+	sleep 1
+	sudo chown $$(id -un):$$(id -un) /dev/simplebuf0 /dev/simplebuf1
+	sudo chmod 660 /dev/simplebuf0 /dev/simplebuf1
+	ls -l /dev/simplebuf0 /dev/simplebuf1
+
+test:
+	sh ./test_simplebuf.sh
+
+unload:
+	sudo rmmod simplebuf
+endif

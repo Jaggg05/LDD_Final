@@ -1,0 +1,19 @@
+# Sản phẩm biên dịch kernel module
+*.o
+*.ko
+*.mod
+*.mod.c
+.*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+
+# Chương trình kiểm thử được tạo bởi make
+/tests/test_sbpipe
+/tests/test_wait
+/tests/stress_test
+
+# Bản sao lưu khi chỉnh sửa
+*.bak
+*.old
+*~
